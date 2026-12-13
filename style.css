@@ -83,3 +83,50 @@ a{color:#0788c8;text-decoration:none}a:hover{text-decoration:underline}
 .bacon-avatar .avatar-svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1px #0002)}
 .welcome-avatar.bacon-avatar{width:52px;height:65px;transform:none;margin-top:5px}
 .side-user .bacon-avatar{width:42px;height:50px}
+
+/* Rebuild the content frame to match the classic 2018 logged-in homepage */
+.site-wrap{display:grid;grid-template-columns:145px minmax(0,1fr);gap:10px;width:calc(100% - 16px);max-width:1120px;margin:7px auto 0;padding:0 8px}
+.left-gutter{display:block;min-height:500px}
+.content{width:100%;max-width:none;min-width:0;overflow:visible}
+.welcome{height:86px;display:flex;align-items:center;padding:0 0 5px}
+.welcome-copy h1{font-size:21px;font-weight:normal;color:#444;margin:0 0 7px}
+.friends{background:transparent;border:0;margin:4px 0 10px;padding-bottom:0}
+.friends .section-head{height:23px;padding:0;display:flex;align-items:center;background:transparent}
+.friends .section-head h2{font-size:13px;font-weight:normal;color:#777;margin:0}
+.friends .friend-row{height:58px;display:flex;align-items:center;gap:8px;padding:5px 8px;background:#fff;border:1px solid #ddd;overflow:hidden}
+.friend-tile{width:48px;min-width:48px;height:48px;display:block;flex:none}
+.friend-avatar.friend-image{width:48px;height:48px;min-width:48px;display:block;position:relative;border:0;border-radius:50%;background-color:#fff;background-image:url("friends-strip.jpg");background-repeat:no-repeat;background-size:488px 48px;box-shadow:none;overflow:hidden}
+.friend-image-1{background-position:0 0}
+.friend-image-2{background-position:-55px 0}
+.friend-image-3{background-position:-110px 0}
+.friend-image-4{background-position:-165px 0}
+.friend-image-5{background-position:-220px 0}
+.friend-image-6{background-position:-275px 0}
+.friend-image-7{background-position:-330px 0}
+.friend-image-8{background-position:-385px 0}
+.friend-image-9{background-position:-440px 0}
+.section:not(.friends){background:transparent;border:0;margin:8px 0 12px;padding-bottom:0}
+.section:not(.friends) .section-head{height:25px;padding:0;background:transparent}
+.section:not(.friends) .section-head h2{font-size:13px;font-weight:normal;color:#777;margin:0}
+.section:not(.friends) .game-row{padding:0;background:transparent}
+.bacon-avatar{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bacon-avatar .roblox-bacon-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%;transform:scale(1.9);transform-origin:center center}
+.welcome-avatar.bacon-avatar{width:100%;height:100%;transform:none;margin:0}
+.side-user .bacon-avatar{width:42px;height:50px}
+@media(max-width:760px){
+ .site-wrap{display:grid;grid-template-columns:105px minmax(0,1fr);gap:8px;width:calc(100% - 12px);max-width:none;margin:5px auto 0;padding:0 6px}
+ .left-gutter{display:block;min-height:300px}
+ .friends .friend-row{gap:5px;padding:5px}
+ .friend-tile,.friend-avatar.friend-image{width:42px;min-width:42px;height:42px}
+ .friend-avatar.friend-image{background-size:427px 42px}
+ .friend-image-1{background-position:0 0}
+ .friend-image-2{background-position:-48px 0}
+ .friend-image-3{background-position:-96px 0}
+ .friend-image-4{background-position:-144px 0}
+ .friend-image-5{background-position:-192px 0}
+ .friend-image-6{background-position:-240px 0}
+ .friend-image-7{background-position:-288px 0}
+ .friend-image-8{background-position:-336px 0}
+ .friend-image-9{background-position:-384px 0}
+}
+@media(max-width:520px){.site-wrap{grid-template-columns:1fr}.left-gutter{display:none}}
