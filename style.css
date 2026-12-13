@@ -29,3 +29,13 @@ a{color:#0788c8;text-decoration:none}a:hover{text-decoration:underline}
 .robux-symbol{display:inline-flex;align-items:center;justify-content:center;width:12px;height:12px;background:#fff;color:#0875ad;font-size:8px;font-weight:bold;transform:skew(-7deg)}
 .tix-symbol{display:inline-flex;align-items:center;justify-content:center;width:12px;height:12px;border-radius:50%;background:#f3d45b;color:#86651c;font-size:8px;font-weight:bold}
 @media(max-width:520px){.currency-balances{margin-left:9px;gap:8px}.currency-link{font-size:8px}}
+
+.friend-row{height:75px;display:flex;align-items:flex-start;gap:9px;padding:4px 8px 3px;overflow:hidden}
+.friend-tile{width:57px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.friend-avatar{width:48px;height:48px;border:1px solid #ddd;border-radius:50%;background:#fff;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 1px 2px #0001}
+.friend-head{position:absolute;top:8px;width:14px;height:14px;background:#e4b88d;border:1px solid #c69a70;border-radius:2px}
+.friend-body{position:absolute;top:23px;width:20px;height:12px;background:#b52d2d;border:1px solid #8d2222;border-radius:2px}
+.friend-legs{position:absolute;top:35px;width:17px;height:9px;background:#333;border-radius:1px}
+.friend-color-2 .friend-body{background:#532c23}.friend-color-3 .friend-body{background:#343e55}.friend-color-4 .friend-body{background:#252525}.friend-color-5 .friend-body{background:#171717}.friend-color-6 .friend-body{background:#9b6b37}.friend-color-7 .friend-body{background:#d5d5d5}.friend-color-8 .friend-body{background:#3a2c83}.friend-color-9 .friend-body{background:#222}
+.friend-color-2 .friend-head,.friend-color-4 .friend-head{background:#c58b61}.friend-color-3 .friend-head,.friend-color-8 .friend-head{background:#d9a77c}
+.friend-name{max-width:57px;font-size:8px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
