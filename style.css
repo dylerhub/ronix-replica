@@ -138,3 +138,10 @@ a{color:#0788c8;text-decoration:none}a:hover{text-decoration:underline}
 .account-username .creator-badge{width:18px;height:17px}
 .welcome-copy h1 .user-badges{margin-left:5px}
 @media(max-width:520px){.welcome-copy h1 .verified-badge{width:16px;height:16px}.welcome-copy h1 .creator-badge{width:18px;height:17px}}
+
+/* Builders Club emblem beside the signed-in homepage username */
+.active-membership-slot{display:inline-flex;align-items:center;vertical-align:middle;margin-left:4px}
+.membership-badge{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;border-radius:3px;color:#fff;font-size:15px;font-weight:bold;line-height:1;text-shadow:0 1px 1px #0004;border:1px solid #fff8;box-shadow:0 1px 2px #0003}
+.membership-classic{background:#00a3dc}
+.membership-turbo{background:#ed8a00}
+.membership-outrageous{background:#dc1717}

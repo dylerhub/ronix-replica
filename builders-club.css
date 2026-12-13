@@ -38,3 +38,9 @@ body{background:#f2f2f2}
 @media(max-width:900px){.bc-page-shell{grid-template-columns:minmax(0,1fr) 165px;gap:10px}.bc-main{padding:12px}.bc-tier-name{font-size:14px}.bc-tier-icon{width:50px;height:50px}}
 @media(max-width:650px){.bc-page-shell{display:block;width:calc(100% - 12px);margin:7px auto}.bc-right{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.bc-help{margin:0}.bc-main{padding:10px 7px}.bc-main h1{font-size:18px}.bc-tier-name{font-size:12px}.bc-tier-icon{width:40px;height:40px}.bc-table{font-size:9px}.bc-table th,.bc-table td{padding:2px 3px;height:21px}.bc-table th:first-child{width:25%}.bc-price-column{padding:2px 3px}.bc-price-group strong{min-width:55px;font-size:11px;padding:4px 3px}}
 @media(max-width:420px){.bc-right{grid-template-columns:1fr}.bc-tier-name{font-size:10px}.bc-tier-icon{width:34px;height:34px}}
+
+.bc-price-group{gap:6px}
+.bc-join-btn{min-width:84px;padding:5px 9px;border:1px solid #167c28;border-radius:2px;background:linear-gradient(#67c94e,#299b2d);color:#fff;font-size:11px;font-weight:bold;cursor:pointer;text-shadow:0 -1px 0 #227c27;box-shadow:inset 0 1px 0 #a2e18d}
+.bc-join-btn:hover{background:linear-gradient(#77d85d,#35ab39)}
+.bc-join-btn.is-active{border-color:#777;background:linear-gradient(#999,#777);text-shadow:none;box-shadow:inset 0 1px 0 #ccc}
+.bc-join-status{margin:0 0 14px;padding:8px 10px;background:#f3f7f9;border:1px solid #d7e2e8;color:#56636b;font-size:11px;text-align:center;line-height:1.4}
