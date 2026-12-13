@@ -66,3 +66,13 @@ a{color:#0788c8;text-decoration:none}a:hover{text-decoration:underline}
 .robux-link{gap:6px}
 @media(max-width:760px){.top-nav{gap:13px;margin-right:8px}.top-nav a{font-size:10px}.brand{margin-right:12px}.brand-wordmark{font-size:17px}.currency-balances{gap:10px}.currency-link{font-size:10px}}
 @media(max-width:520px){.top-inner{padding:0 8px}.topbar{height:36px}.top-inner{height:34px}.brand{height:34px}.brand-wordmark{font-size:15px}.top-nav{height:34px;gap:7px}.top-nav a{font-size:9px}.currency-balances{height:34px;gap:7px}.robux-circle{width:16px;height:16px;font-size:8px}}
+
+
+/* Restored header search field */
+.search{display:flex;align-items:center;flex:0 1 220px;width:220px;min-width:90px;height:23px;margin:0 14px 0 2px;border:1px solid #c5d2dc;border-radius:2px;background:#fff;overflow:hidden}
+.search input{height:21px;min-width:0;flex:1;border:0;outline:0;padding:0 8px;color:#444;font:11px Arial,Helvetica,sans-serif;background:#fff}
+.search input::placeholder{color:#888;opacity:1}
+.search button{height:21px;width:27px;flex:none;border:0;border-left:1px solid #d7d7d7;background:#f4f4f4;color:#555;font:20px Arial,Helvetica,sans-serif;line-height:16px;padding:0;cursor:pointer}
+.search button:hover{background:#e8e8e8}
+@media(max-width:760px){.search{flex-basis:135px;width:135px;min-width:85px;height:21px;margin:0 7px 0 0}.search input{height:19px;font-size:10px}.search button{height:19px;width:23px;font-size:17px}}
+@media(max-width:520px){.search{flex-basis:78px;width:78px;min-width:65px;height:19px;margin:0 5px 0 0}.search input{height:17px;padding:0 4px;font-size:9px}.search button{height:17px;width:19px;font-size:15px}.currency-balances{margin-left:auto}}
