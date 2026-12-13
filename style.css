@@ -36,4 +36,3 @@ a{color:#0788c8;text-decoration:none}a:hover{text-decoration:underline}
 .friend-legs{position:absolute;top:35px;width:17px;height:9px;background:#333;border-radius:1px}
 .friend-color-2 .friend-body{background:#532c23}.friend-color-3 .friend-body{background:#343e55}.friend-color-4 .friend-body{background:#252525}.friend-color-5 .friend-body{background:#171717}.friend-color-6 .friend-body{background:#9b6b37}.friend-color-7 .friend-body{background:#d5d5d5}.friend-color-8 .friend-body{background:#3a2c83}.friend-color-9 .friend-body{background:#222}
 .friend-color-2 .friend-head,.friend-color-4 .friend-head{background:#c58b61}.friend-color-3 .friend-head,.friend-color-8 .friend-head{background:#d9a77c}
-.friend-name{max-width:57px;font-size:8px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
