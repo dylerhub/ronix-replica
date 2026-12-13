@@ -1,12 +1,1 @@
-document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll('a[href="#"]').forEach(function (link) {
-    link.addEventListener("click", function (event) { event.preventDefault(); });
-  });
-  document.querySelectorAll(".welcome-buttons a").forEach(function (button) {
-    button.addEventListener("click", function (event) {
-      event.preventDefault();
-      const action = button.textContent.trim();
-      alert(action + " is a visual demo in this RONIX homepage replica.");
-    });
-  });
-});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();});});document.querySelector(".feed-compose button").addEventListener("click",function(){alert("Feed posting will be connected when RONIX accounts are added.");});document.querySelector(".search button").addEventListener("click",function(){const q=document.querySelector(".search input").value.trim();if(q)alert("Search for: "+q);});});
