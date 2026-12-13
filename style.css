@@ -48,9 +48,6 @@ a{color:#0788c8;text-decoration:none}a:hover{text-decoration:underline}
 @media(max-width:760px){.site-wrap{display:block;width:calc(100% - 16px);max-width:100%;margin:4px auto 0;padding:0}.left-gutter{display:none}}
 
 
-.verified-badge{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;margin-left:4px;vertical-align:2px;border-radius:3px;background:#00a2ff;color:#fff;font-size:10px;font-weight:bold;line-height:1}
-
-
 /* Larger classic-style navigation header */
 .topbar{height:40px}
 .top-inner{height:38px;padding:0 16px}
@@ -130,3 +127,14 @@ a{color:#0788c8;text-decoration:none}a:hover{text-decoration:underline}
  .friend-image-9{background-position:-384px 0}
 }
 @media(max-width:520px){.site-wrap{grid-template-columns:1fr}.left-gutter{display:none}}
+
+/* User identity badges based on the supplied Roblox badge reference */
+.user-badges{display:inline-flex;align-items:center;gap:4px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+.verified-badge{display:inline-block;width:18px;height:18px;flex:none;vertical-align:middle}
+.creator-badge{display:inline-block;width:20px;height:19px;flex:none;vertical-align:middle;filter:drop-shadow(0 0 .35px #555)}
+.account-username{display:inline-flex;align-items:center;gap:2px}
+.account-username .user-badges{margin-left:1px;gap:3px}
+.account-username .verified-badge{width:16px;height:16px}
+.account-username .creator-badge{width:18px;height:17px}
+.welcome-copy h1 .user-badges{margin-left:5px}
+@media(max-width:520px){.welcome-copy h1 .verified-badge{width:16px;height:16px}.welcome-copy h1 .creator-badge{width:18px;height:17px}}
