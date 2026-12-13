@@ -39,3 +39,10 @@ a{color:#0788c8;text-decoration:none}a:hover{text-decoration:underline}
 
 .robux-link{gap:5px}
 .robux-circle{width:15px;height:15px;border-radius:50%;background:#f4f4f4;color:#0875ad;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:bold;line-height:1;border:1px solid #d8edf8}
+
+
+/* Center the full homepage content in the browser */
+.site-wrap{display:block;width:calc(100% - 24px);max-width:1000px;margin:4px auto 0;padding:0}
+.left-gutter{display:none}
+.content{width:100%;max-width:100%}
+@media(max-width:760px){.site-wrap{display:block;width:calc(100% - 16px);max-width:100%;margin:4px auto 0;padding:0}.left-gutter{display:none}}
