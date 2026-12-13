@@ -1,9 +1,63 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RONIX | Home</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="topbar"><div class="top-inner"><a class="brand" href="#"><span class="brand-r">R</span><b>RONIX</b></a><nav><a class="selected" href="#">Home</a><a href="#">Games</a><a href="#">Catalog</a><a href="#">Create</a><a href="#">Robux</a></nav><div class="search"><input aria-label="Search" placeholder="Search"><button aria-label="Search">⌕</button></div><div class="top-user"><span class="online-dot"></span>Dyler <span class="down">▾</span></div></div></header>
-<main class="page"><section class="welcome"><div class="welcome-avatar"><div class="avatar"><i class="head"></i><i class="torso"></i><i class="arm a1"></i><i class="arm a2"></i><i class="leg l1"></i><i class="leg l2"></i></div></div><div class="welcome-copy"><h1>Hello, Dyler!</h1><p>Welcome to RONIX.</p><div><a href="#">Edit Avatar</a><span> | </span><a href="#">View Profile</a></div></div><div class="account-stats"><span><b>0</b> Friends</span><span><b>0</b> Robux</span></div></section>
-<div class="columns"><div class="primary"><section class="panel feed"><div class="panel-head"><h2>My Feed</h2><a href="#">See All</a></div><div class="feed-compose"><span class="mini-avatar"></span><span>Share what you're up to...</span><button>Share</button></div><div class="empty-feed">There are no recent updates to show.</div></section>
-<section class="panel games"><div class="panel-head"><h2>Play Games</h2><a href="#">See More</a></div><div class="game-grid"><a class="game" href="#"><div class="game-thumb thumb-one"><span>RONIX</span></div><b>Discover Games</b><small>Explore popular games</small></a><a class="game" href="#"><div class="game-thumb thumb-two"><span>PLAY</span></div><b>Recently Played</b><small>Your recent games</small></a><a class="game" href="#"><div class="game-thumb thumb-three"><span>★</span></div><b>Favorites</b><small>Your favorite games</small></a><a class="game" href="#"><div class="game-thumb thumb-four"><span>NEW</span></div><b>Popular</b><small>See what's trending</small></a></div></section>
-<section class="panel friends"><div class="panel-head"><h2>Friends</h2><a href="#">See All</a></div><p>You don't have any friends to display yet.</p></section></div>
-<aside class="secondary"><section class="panel blog"><div class="panel-head"><h2>Blog News</h2><a href="#">Read More</a></div><a class="news-item" href="#"><b>Welcome to RONIX!</b><p>News and updates from the RONIX team.</p><small>RONIX News</small></a><a class="news-item" href="#"><b>Explore and play</b><p>Discover experiences made by the community.</p><small>Community</small></a></section><section class="panel quick"><div class="panel-head"><h2>Quick Links</h2></div><a href="#">Avatar</a><a href="#">Inventory</a><a href="#">Groups</a><a href="#">Messages</a></section></aside></div>
-<footer>RONIX is a fan-made project and is not affiliated with Roblox Corporation.</footer></main><script src="script.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RONIX | Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="#"><span class="brand-r">R</span><strong>RONIX</strong></a>
+    <div class="search"><input aria-label="Search" placeholder="Search"><button aria-label="Search">⌕</button></div>
+    <div class="account"><span class="tiny-avatar"></span><a href="#">Dyler</a><span class="caret">▼</span></div>
+  </div>
+</header>
+<div class="site-wrap">
+  <aside class="sidebar">
+    <div class="side-user"><div class="avatar"><i class="head"></i><i class="torso"></i><i class="arm a1"></i><i class="arm a2"></i><i class="leg l1"></i><i class="leg l2"></i></div><div><b>Dyler</b><small><span class="online-dot"></span>Online</small></div></div>
+    <nav class="side-nav">
+      <a class="active" href="#"><span>⌂</span>Home</a>
+      <a href="#"><span>▣</span>Profile</a>
+      <a href="#"><span>✉</span>Messages</a>
+      <a href="#"><span>♙</span>Friends</a>
+      <a href="#"><span>◉</span>Avatar</a>
+      <a href="#"><span>▤</span>Inventory</a>
+      <a href="#"><span>⇄</span>Trade</a>
+      <a href="#"><span>♧</span>Groups</a>
+      <a href="#"><span>▦</span>Blog</a>
+      <a href="#"><span>▧</span>Catalog</a>
+      <a href="#"><span>⚙</span>Settings</a>
+    </nav>
+    <div class="sidebar-bottom"><a href="#">Get RONIX Premium</a></div>
+  </aside>
+  <main class="content">
+    <div class="page-title"><h1>Home</h1><a href="#">Edit Profile</a></div>
+    <section class="welcome panel">
+      <div class="welcome-copy"><h2>Hello, Dyler!</h2><p>Welcome to RONIX.</p><div class="welcome-links"><a href="#">Customize Avatar</a><span>·</span><a href="#">View Profile</a></div></div>
+      <div class="account-stats"><a href="#"><b>0</b><small>Friends</small></a><a href="#"><b>0</b><small>Robux</small></a></div>
+    </section>
+    <section class="panel section">
+      <div class="section-head"><h2>Continue Playing</h2><a href="#">See All</a></div>
+      <div class="empty-games"><div class="empty-thumb"></div><p>Your recently played games will appear here.</p></div>
+    </section>
+    <section class="panel section">
+      <div class="section-head"><h2>Recommended For You</h2><a href="#">See All</a></div>
+      <div class="game-row">
+        <div class="game-placeholder"><div class="game-thumb"></div><b>Discover Games</b><small>Explore games on RONIX</small></div>
+        <div class="game-placeholder"><div class="game-thumb"></div><b>Popular Games</b><small>Popular with players</small></div>
+        <div class="game-placeholder"><div class="game-thumb"></div><b>New Games</b><small>Recently added</small></div>
+        <div class="game-placeholder"><div class="game-thumb"></div><b>Favorites</b><small>Your favorite games</small></div>
+      </div>
+    </section>
+    <section class="panel section friends">
+      <div class="section-head"><h2>Friends</h2><a href="#">See All</a></div>
+      <p>You don't have any friends to display yet.</p>
+    </section>
+    <footer>RONIX is a fan-made project and is not affiliated with Roblox Corporation.</footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
