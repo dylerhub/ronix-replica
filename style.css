@@ -22,3 +22,11 @@ a{color:#0788c8;text-decoration:none}a:hover{text-decoration:underline}
 .favorites{margin-top:2px}footer{text-align:center;color:#999;font-size:9px;padding:8px 0 20px}
 @media(max-width:700px){.game-row{grid-template-columns:repeat(3,minmax(0,1fr))}.top-nav{gap:10px;margin-right:8px}.search{width:120px}.robux-balance{margin-right:7px}}
 @media(max-width:480px){.game-row{grid-template-columns:repeat(2,minmax(0,1fr))}.top-nav{gap:7px}.top-nav a,.robux-balance{font-size:8px}.search{width:85px}.welcome-avatar-circle{width:65px;height:65px}}
+
+.top-tools{margin-left:auto;height:20px;display:flex;align-items:center;gap:13px;padding-left:12px;white-space:nowrap}
+.top-tools a{color:#eaf7ff;display:flex;align-items:center;text-decoration:none}
+.top-square{width:11px;height:11px;border:1px solid #d5efff;border-radius:2px;box-shadow:inset 0 0 0 2px #1687bf}
+.limit-counter{gap:5px;font-size:9px;font-weight:bold}
+.coin-icon{width:11px;height:11px;border-radius:50%;border:1px solid #d8f1ff;display:inline-flex;align-items:center;justify-content:center;font-size:8px;line-height:1}
+.settings-icon{font-size:15px;line-height:1;margin-left:1px}
+@media(max-width:560px){.top-tools{gap:7px;padding-left:6px}.limit-counter{font-size:8px}.top-square{width:10px;height:10px}}
