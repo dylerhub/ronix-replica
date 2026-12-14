@@ -41,7 +41,7 @@
       userList.replaceChildren();
       const card = el("article","admin-user-card");
       const top = el("div","admin-user-top");
-      top.appendChild(el("div","admin-user-name","Wzo"));
+      top.appendChild(el("div","admin-user-name","Dyler"));
       const upperActions = el("div","admin-user-top-actions");
       upperActions.appendChild(action(state.verified ? "Verified" : "Verify","admin-outline-button",function(){
         state.verified = !state.verified; save(); renderUser();
