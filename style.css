@@ -180,3 +180,19 @@ a{color:#0788c8;text-decoration:none}a:hover{text-decoration:underline}
     font-size:13px!important;
   }
 }
+
+
+/* Delete current global announcement action */
+.admin-delete-button{
+  min-height:38px;
+  padding:8px 15px;
+  border:1px solid #bb302e;
+  border-radius:8px;
+  background:#d33c38;
+  color:#fff;
+  font:14px Arial,Helvetica,sans-serif;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.admin-delete-button:hover{background:#bd302d}
+@media(max-width:520px){.admin-delete-button{min-height:36px;font-size:13px}}

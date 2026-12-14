@@ -28,17 +28,12 @@ document.addEventListener("DOMContentLoaded",function(){
     link.addEventListener("click",function(event){event.preventDefault();});
   });
 
-  // Site-wide announcement banner. It stays pinned to the viewport while scrolling.
-  const announcementKey = "ronixSiteAnnouncement";
-  function renderRonixAnnouncement(){
-    let message = "";
-    try {
-      message = (localStorage.getItem(announcementKey) || "").trim();
-    } catch (error) {
-      message = "";
-    }
+  // Shared announcement service: all visitors load the same server-side message.
+  const announcementApiUrl = "https://rainway-source.onrender.com/api/announcements";
+  function displayRonixAnnouncement(message){
     let banner = document.getElementById("ronix-announcement-banner");
-    if (!message) {
+    const cleanMessage = typeof message === "string" ? message.trim() : "";
+    if (!cleanMessage) {
       if (banner) banner.remove();
       return;
     }
@@ -49,14 +44,32 @@ document.addEventListener("DOMContentLoaded",function(){
       banner.setAttribute("aria-live", "polite");
       document.body.appendChild(banner);
     }
-    banner.textContent = message;
+    banner.textContent = cleanMessage;
+  }
+  async function renderRonixAnnouncement(){
+    try {
+      const response = await fetch(announcementApiUrl, {method:"GET",cache:"no-store"});
+      if (!response.ok) throw new Error("Announcement service unavailable");
+      const data = await response.json();
+      displayRonixAnnouncement(data.message);
+      try {
+        if (data.message) localStorage.setItem("ronixSiteAnnouncement", data.message);
+        else localStorage.removeItem("ronixSiteAnnouncement");
+      } catch (storageError) {}
+    } catch (error) {
+      // Keep the last successful copy visible while the backend starts up.
+      try {
+        displayRonixAnnouncement(localStorage.getItem("ronixSiteAnnouncement") || "");
+      } catch (storageError) {}
+    }
   }
   renderRonixAnnouncement();
   window.renderRonixAnnouncement = renderRonixAnnouncement;
-  window.addEventListener("storage", function(event){
-    if (event.key === announcementKey || event.key === null) renderRonixAnnouncement();
-  });
   window.addEventListener("ronix-announcement-change", renderRonixAnnouncement);
+  window.addEventListener("storage", function(event){
+    if (event.key === "ronixSiteAnnouncement" || event.key === null) renderRonixAnnouncement();
+  });
+  window.setInterval(renderRonixAnnouncement, 10000);
 
   // RONIX Builders Club membership and one-time signing bonus.
   // Saved in this browser only; this demo has no server-side account or currency system.

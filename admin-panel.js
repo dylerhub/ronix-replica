@@ -15,6 +15,7 @@
     const stateKey = "ronixScreenshotAdminDemoV1";
     const initial = {verified:false,starred:false,banned:false,announcement:"",items:[]};
     let state = initial;
+    let adminSessionKey = "";
     try {
       const stored = localStorage.getItem(stateKey);
       if (stored) state = Object.assign({}, initial, JSON.parse(stored));
@@ -142,6 +143,7 @@
           return;
         }
 
+        adminSessionKey = enteredKey;
         document.body.classList.remove("admin-locked");
         document.body.classList.add("admin-unlocked");
         if (unlockMessage) unlockMessage.textContent = "Access granted. Admin panel unlocked for this visit.";
@@ -159,39 +161,89 @@
     });
 
     const announcementKey = "ronixSiteAnnouncement";
-    let currentAnnouncement = "";
-    try {
-      currentAnnouncement = localStorage.getItem(announcementKey) || "";
-      if (!currentAnnouncement && state.announcement) {
-        currentAnnouncement = state.announcement;
-        localStorage.setItem(announcementKey, currentAnnouncement);
-      }
-    } catch (error) {
-      currentAnnouncement = state.announcement || "";
-    }
-    if (announcementInput) announcementInput.value = currentAnnouncement;
+    const announcementApiUrl = "https://rainway-source.onrender.com/api/announcements";
 
-    if (announcementForm) announcementForm.addEventListener("submit",function(event){
-      event.preventDefault();
-      state.announcement = announcementInput.value.trim();
-      save();
+    async function loadCurrentAnnouncement(){
       try {
-        if (state.announcement) {
-          localStorage.setItem(announcementKey, state.announcement);
-        } else {
-          localStorage.removeItem(announcementKey);
+        const response = await fetch(announcementApiUrl, {method:"GET",cache:"no-store"});
+        if (!response.ok) throw new Error("Could not load announcement.");
+        const data = await response.json();
+        const current = typeof data.message === "string" ? data.message : "";
+        if (announcementInput) announcementInput.value = current;
+        if (announcementPreview) {
+          announcementPreview.textContent = current ? "Current announcement: " + current : "No active announcement.";
         }
-        window.dispatchEvent(new Event("ronix-announcement-change"));
-        announcementPreview.textContent = state.announcement
-          ? "Announcement is now displayed in the fixed red banner at the bottom of the site."
-          : "Announcement cleared. The banner has been removed from the site.";
+        try {
+          if (current) localStorage.setItem(announcementKey,current);
+          else localStorage.removeItem(announcementKey);
+        } catch (storageError) {}
       } catch (error) {
-        announcementPreview.textContent = "Could not save the announcement in this browser.";
+        if (announcementPreview) announcementPreview.textContent = "The shared announcement service is not responding yet.";
+      }
+    }
+    loadCurrentAnnouncement();
+
+    if (announcementForm) announcementForm.addEventListener("submit",async function(event){
+      event.preventDefault();
+      if (!adminSessionKey) {
+        if (announcementPreview) announcementPreview.textContent = "Unlock the Admin Panel before posting.";
+        return;
+      }
+      const message = announcementInput.value.trim();
+      if (!message) {
+        if (announcementPreview) announcementPreview.textContent = "Type an announcement first, or delete the current one.";
+        return;
+      }
+      try {
+        const response = await fetch(announcementApiUrl,{
+          method:"POST",
+          headers:{
+            "Content-Type":"application/json",
+            "X-RONIX-ADMIN-KEY":adminSessionKey
+          },
+          body:JSON.stringify({message:message})
+        });
+        if (!response.ok) {
+          if (response.status === 403) throw new Error("The server rejected the key. Set the matching RONIX_ADMIN_KEY in Render.");
+          throw new Error("Announcement publish failed (HTTP " + response.status + ").");
+        }
+        const data = await response.json();
+        state.announcement = data.message || message;
+        save();
+        try { localStorage.setItem(announcementKey,state.announcement); } catch (storageError) {}
+        window.dispatchEvent(new Event("ronix-announcement-change"));
+        if (announcementPreview) announcementPreview.textContent = "Published for everyone. Visitors will see the update within about 10 seconds.";
+      } catch (error) {
+        if (announcementPreview) announcementPreview.textContent = error.message || "Could not publish. Check whether Rainway is online.";
       }
     });
-    if (currentAnnouncement && announcementPreview) {
-      announcementPreview.textContent = "Current announcement: " + currentAnnouncement;
-    }
+
+    const deleteAnnouncementButton = document.getElementById("admin-delete-announcement");
+    if (deleteAnnouncementButton) deleteAnnouncementButton.addEventListener("click",async function(){
+      if (!adminSessionKey) {
+        if (announcementPreview) announcementPreview.textContent = "Unlock the Admin Panel before deleting.";
+        return;
+      }
+      if (!window.confirm("Delete the announcement for everyone?")) return;
+      try {
+        const response = await fetch(announcementApiUrl,{
+          method:"DELETE",
+          headers:{"X-RONIX-ADMIN-KEY":adminSessionKey}
+        });
+        if (!response.ok) {
+          if (response.status === 403) throw new Error("The server rejected the key. Check RONIX_ADMIN_KEY in Render.");
+          throw new Error("Announcement delete failed (HTTP " + response.status + ").");
+        }
+        state.announcement = "";
+        save();
+        if (announcementInput) announcementInput.value = "";
+        try { localStorage.removeItem(announcementKey); } catch (storageError) {}
+        window.dispatchEvent(new Event("ronix-announcement-change"));
+        if (announcementPreview) announcementPreview.textContent = "Announcement deleted for everyone.";
+      } catch (error) {
+        if (announcementPreview) announcementPreview.textContent = error.message || "Could not delete. Check whether Rainway is online.";
+      }
+    });
 
     if (catalogForm) catalogForm.addEventListener("submit",function(event){
       event.preventDefault();
