@@ -1,49 +1,75 @@
-/* RONIX Admin Panel — classic 2018-inspired styling */
-.admin-content{min-width:0;padding:8px 0 18px}
-.admin-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 12px;padding:5px 0 10px;border-bottom:1px solid #d1d1d1}
-.admin-eyebrow{font-size:9px;font-weight:bold;letter-spacing:1.1px;color:#1684b8;margin-bottom:4px}
-.admin-heading h1{margin:0;color:#444;font-size:23px;font-weight:normal;line-height:1.2}
-.admin-heading p{margin:5px 0 0;color:#777;font-size:12px}
-.admin-back-link{flex:none;color:#0788c8;font-size:11px;padding-bottom:3px}
-.admin-demo-notice{margin:0 0 12px;padding:9px 11px;background:#fff9e8;border:1px solid #ead9a9;color:#78643a;font-size:11px;line-height:1.45}
-.admin-demo-notice strong{color:#5c4b29}
-.admin-card{background:#fff;border:1px solid #d5d5d5;box-shadow:0 1px 2px #0000000d}
-.admin-card-heading{min-height:53px;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #e1e1e1}
-.admin-card-heading h2{margin:0;color:#444;font-size:15px;font-weight:bold}
-.admin-card-heading p{margin:4px 0 0;color:#888;font-size:10px}
-.admin-count{flex:none;padding:4px 8px;background:#edf5f9;border:1px solid #d6e8f0;border-radius:2px;color:#35718f;font-size:10px;font-weight:bold}
-.admin-search-form{display:flex;gap:6px;padding:11px 13px;border-bottom:1px solid #e6e6e6}
-.admin-search-form input{flex:1;min-width:0;height:29px;padding:0 9px;border:1px solid #c9c9c9;border-radius:2px;background:#fff;color:#444;font:11px Arial,Helvetica,sans-serif;outline:none}
-.admin-search-form input:focus{border-color:#1685b7;box-shadow:0 0 0 2px #1685b71a}
-.admin-search-form button{min-width:65px;height:29px;padding:0 11px;border:1px solid #0875ad;border-radius:2px;background:linear-gradient(#1596ce,#0875ad);color:#fff;font: bold 10px Arial,Helvetica,sans-serif;cursor:pointer}
-.admin-search-form button:hover{background:linear-gradient(#20a5db,#087eb8)}
-.admin-search-form .admin-clear-button{min-width:48px;border-color:#c8c8c8;background:linear-gradient(#fff,#ededed);color:#555}
-.admin-search-form .admin-clear-button:hover{background:#e8e8e8}
-.admin-table-scroll{width:100%;overflow-x:auto}
-.admin-users-table{width:100%;min-width:650px;border-collapse:collapse;color:#555;font-size:11px}
-.admin-users-table th{height:32px;padding:7px 10px;background:#f1f1f1;border-bottom:1px solid #d8d8d8;color:#555;text-align:left;font-weight:bold;white-space:nowrap}
-.admin-users-table td{height:48px;padding:7px 10px;border-bottom:1px solid #e8e8e8;vertical-align:middle}
-.admin-users-table tbody tr:last-child td{border-bottom:0}
-.admin-users-table tbody tr:hover{background:#f8fbfd}
-.admin-users-table th:first-child,.admin-users-table td:first-child{width:48px;color:#888}
-.admin-user-name{color:#0788c8;font-weight:bold}
-.admin-user-sub{display:block;margin-top:3px;color:#999;font-size:9px;font-weight:normal}
-.admin-status{display:inline-block;padding:3px 7px;border-radius:2px;font-size:9px;font-weight:bold;white-space:nowrap}
-.admin-status-active{background:#e8f5e8;border:1px solid #c9e5c9;color:#39833d}
-.admin-status-banned{background:#faeaea;border:1px solid #ebcbcb;color:#b34343}
-.admin-role{color:#666;font-size:10px}
-.admin-role.is-admin{color:#9a6a24;font-weight:bold}
-.admin-actions{display:flex;flex-wrap:wrap;gap:5px;min-width:210px}
-.admin-action{min-height:25px;padding:4px 8px;border:1px solid #bbb;border-radius:2px;background:linear-gradient(#fff,#eee);color:#555;font: bold 9px Arial,Helvetica,sans-serif;cursor:pointer;white-space:nowrap}
-.admin-action:hover{filter:brightness(.97)}
-.admin-action-ban{border-color:#c75a5a;background:linear-gradient(#e98282,#c94c4c);color:#fff}
-.admin-action-promote{border-color:#2f93bd;background:linear-gradient(#5eb8dc,#1688bb);color:#fff}
-.admin-action-demote{border-color:#c9a14c;background:linear-gradient(#f5d98d,#d7aa4d);color:#604a1d}
-.admin-action-unban{border-color:#70ad70;background:linear-gradient(#a8d7a8,#6db36d);color:#fff}
-.admin-protected{color:#999;font-size:10px}
-.admin-empty{padding:25px 12px!important;text-align:center;color:#888}
-.admin-table-footer{display:flex;justify-content:space-between;gap:10px;padding:9px 13px;background:#fafafa;border-top:1px solid #e4e4e4;color:#999;font-size:9px}
-.admin-footer{text-align:center;color:#999;font-size:9px;padding:12px 0 18px}
+/* Screenshot-matched RONIX Admin page */
+.admin-reference-body{background:#e4e4e4;color:#242424}
+.admin-site-wrap{display:block;width:calc(100% - 24px);max-width:1180px;margin:12px auto 0;padding:0}
+.admin-site-wrap .left-gutter{display:none}
+.admin-content{width:100%;min-width:0;max-width:none;overflow:visible;padding:6px 0 28px}
+.admin-section{margin:0 0 34px}
+.admin-section h1,.admin-section h2{margin:0 0 16px;color:#222;font-size:35px;line-height:1.12;font-weight:400;letter-spacing:-1.2px}
+.admin-section h1{font-size:42px}
+.admin-card{background:#fff;border-radius:22px;box-shadow:0 3px 8px #00000019;border:1px solid #ededed}
+.admin-unlock-card{padding:18px}
+.admin-unlock-form{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.admin-unlock-form input,.admin-announcement-card input,.admin-catalog-card input:not([type=checkbox]),.admin-catalog-card select{width:100%;height:42px;border:1.5px solid #c9c9c9;border-radius:10px;background:#fff;padding:0 13px;color:#333;font:14px Arial,Helvetica,sans-serif;outline:none}
+.admin-unlock-form input:focus,.admin-announcement-card input:focus,.admin-catalog-card input:focus,.admin-catalog-card select:focus{border-color:#8cb7d1;box-shadow:0 0 0 2px #0788c817}
+.admin-green-button{min-height:38px;padding:8px 15px;border:0;border-radius:8px;background:#08b765;color:#fff;font:14px Arial,Helvetica,sans-serif;cursor:pointer;white-space:nowrap}
+.admin-green-button:hover{background:#079f59}
+.admin-feedback{margin:0;color:#777;font-size:12px;line-height:1.4}
+.admin-empty-card{padding:22px 18px;color:#4e4e4e;font-size:16px;min-height:62px;display:flex;align-items:center}
+.admin-announcement-card{padding:18px}
+.admin-announcement-card form{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.admin-announcement-card input{height:42px}
+.admin-announcement-card .admin-feedback:empty{display:none}
+.admin-catalog-card{padding:18px}
+.admin-catalog-card form{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.admin-catalog-card input:not([type=checkbox]),.admin-catalog-card select{height:42px}
+.admin-catalog-card select{appearance:auto;color:#1684c1}
+.admin-checkbox{display:flex;align-items:center;gap:8px;padding:0 2px;color:#242424;font-size:14px;font-weight:bold}
+.admin-checkbox input{width:17px;height:17px;margin:0;accent-color:#08b765}
+.admin-catalog-card form>.admin-green-button{align-self:flex-start}
+.admin-catalog-preview{margin-top:14px;padding:12px;border-top:1px solid #e6e6e6;color:#555;font-size:13px;line-height:1.5}
+.admin-user-list{display:flex;flex-direction:column;gap:12px}
+.admin-user-card{padding:20px 18px 16px;border-radius:22px;background:#fff;box-shadow:0 3px 8px #00000019;border:1px solid #ededed}
+.admin-user-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px}
+.admin-user-name{font-size:21px;color:#262626;font-weight:400}
+.admin-user-top-actions,.admin-user-bottom-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-outline-button,.admin-ban-button{min-height:39px;padding:8px 15px;border-radius:10px;font:14px Arial,Helvetica,sans-serif;cursor:pointer;white-space:nowrap}
+.admin-outline-button{border:1.5px solid #c7c7c7;background:#fff;color:#252525}
+.admin-outline-button:hover{background:#f7f7f7}
+.admin-ban-button{border:1px solid #c93c34;background:#d33e35;color:#fff}
+.admin-ban-button:hover{background:#bd332c}
+.admin-user-divider{height:1px;background:#e5e5e5;margin:14px 0 10px}
+.admin-user-bottom-actions{justify-content:flex-start}
+.admin-user-feedback{margin-top:9px;color:#777;font-size:12px}
+.admin-reference-footer{text-align:center;color:#888;font-size:10px;padding:5px 0 20px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:760px){.admin-site-wrap{grid-template-columns:105px minmax(0,1fr);gap:8px}.admin-heading h1{font-size:20px}.admin-card-heading{padding:9px}.admin-search-form{padding:9px}.admin-demo-notice{font-size:10px}}
-@media(max-width:520px){.admin-site-wrap{display:block;width:calc(100% - 12px);margin:5px auto 0;padding:0 6px}.admin-site-wrap .left-gutter{display:none}.admin-content{padding-top:5px}.admin-heading{align-items:flex-start}.admin-heading h1{font-size:19px}.admin-heading p{font-size:10px}.admin-back-link{font-size:10px}.admin-card-heading h2{font-size:13px}.admin-table-footer span:last-child{display:none}}
+@media(min-width:700px){
+ .admin-site-wrap{max-width:930px}
+ .admin-section h1{font-size:38px}
+ .admin-section h2{font-size:30px}
+ .admin-catalog-card{padding:24px}
+ .admin-catalog-card form{max-width:520px}
+ .admin-announcement-card form{max-width:520px}
+}
+@media(max-width:600px){
+ .admin-site-wrap{width:calc(100% - 28px);margin-top:10px}
+ .admin-content{padding-top:4px}
+ .admin-section{margin-bottom:27px}
+ .admin-section h1{font-size:37px;margin-bottom:13px}
+ .admin-section h2{font-size:30px;margin-bottom:13px}
+ .admin-card,.admin-user-card{border-radius:19px}
+ .admin-unlock-card,.admin-announcement-card,.admin-catalog-card{padding:15px}
+ .admin-empty-card{font-size:15px;padding:20px 15px}
+ .admin-user-card{padding:16px 14px 14px}
+ .admin-user-top{align-items:flex-start;flex-direction:column;gap:11px}
+ .admin-user-name{font-size:19px}
+ .admin-user-top-actions{width:100%}
+ .admin-outline-button,.admin-ban-button{min-height:36px;padding:7px 12px;font-size:13px}
+ .admin-user-bottom-actions{gap:8px}
+}
+@media(max-width:390px){
+ .admin-site-wrap{width:calc(100% - 20px)}
+ .admin-section h1{font-size:34px}
+ .admin-section h2{font-size:27px}
+ .admin-user-top-actions,.admin-user-bottom-actions{gap:7px}
+ .admin-outline-button,.admin-ban-button{padding:6px 10px;font-size:12px}
+}

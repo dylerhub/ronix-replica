@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RONIX | Admin Panel</title>
-<link rel="stylesheet" href="style.css?v=20261214-admin">
-<link rel="stylesheet" href="admin-panel.css?v=20261214-admin">
+<title>RONIX | Admin</title>
+<link rel="stylesheet" href="style.css?v=20261214-admin-ref">
+<link rel="stylesheet" href="admin-panel.css?v=20261214-admin-ref">
 </head>
-<body>
+<body class="admin-reference-body">
 <header class="topbar">
  <div class="top-inner">
   <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="side-menu"><span></span><span></span><span></span></button>
   <a class="brand" href="index.html"><span class="brand-wordmark">RONIX</span></a>
   <nav class="top-nav"><a href="index.html">Games</a><a href="#">Catalog</a><a href="#">Develop</a></nav>
   <div class="search" role="search"><input type="search" aria-label="Search RONIX" placeholder="Search"><button type="button" aria-label="Submit search">⌕</button></div>
-  <a class="admin-link" href="admin-panel.html" aria-current="page" aria-label="Admin Panel">Admin</a>
+  <a class="admin-link" href="admin-panel.html" aria-current="page">Admin</a>
   <div class="currency-balances"><a class="currency-link robux-link" href="#"><span class="robux-circle">R$</span><span class="robux-amount">0</span></a></div>
  </div>
 </header>
@@ -22,35 +22,75 @@
  <div class="left-gutter" aria-hidden="true"></div>
  <aside class="sidebar" id="side-menu">
   <div class="side-user"><div class="avatar bacon-avatar"><img class="avatar-svg roblox-bacon-image" src="https://tr.rbxcdn.com/30DAY-Avatar-CD86CE66FD0EE45B119F4F48B405AD9F-Png/720/720/Avatar/Webp/noFilter" alt="Classic Roblox bacon-hair avatar"></div><div><b>Dyler</b><small><span class="online-dot"></span>Online</small></div></div>
-  <nav class="side-nav"><a href="index.html">⌂　Home</a><a href="#">▣　Profile</a><a href="#">✉　Messages</a><a href="#">♙　Friends</a><a href="#">◉　Avatar</a><a href="#">▤　Inventory</a><a href="#">⇄　Trade</a><a href="#">♧　Groups</a><a href="builders-club.html" class="builders-club-link"><span class="builders-club-icon">♛</span>Builders Club</a><a href="#">▦　Blog</a><a href="#">⚙　Settings</a><a href="admin-panel.html" class="active">▣　Admin Panel</a></nav>
+  <nav class="side-nav"><a href="index.html">⌂　Home</a><a href="#">▣　Profile</a><a href="#">✉　Messages</a><a href="#">♙　Friends</a><a href="#">◉　Avatar</a><a href="#">▤　Inventory</a><a href="#">⇄　Trade</a><a href="#">♧　Groups</a><a href="builders-club.html" class="builders-club-link"><span class="builders-club-icon">♛</span>Builders Club</a><a href="#">▦　Blog</a><a href="#">⚙　Settings</a><a href="admin-panel.html" class="active">▣　Admin</a></nav>
   <div class="sidebar-bottom"><a href="#">RONIX Premium</a></div>
  </aside>
  <main class="content admin-content">
-  <section class="admin-heading">
-   <div><div class="admin-eyebrow">RONIX STAFF</div><h1>Admin Panel</h1><p>Welcome to the RONIX Admin Panel!</p></div>
-   <a class="admin-back-link" href="index.html">← Back to Home</a>
-  </section>
-  <section class="admin-demo-notice" role="note"><strong>Replica demo:</strong> These are sample accounts. Search and moderation changes are saved only in this browser; this static replica is not connected to Rainway's live accounts.</section>
-  <section class="admin-card">
-   <div class="admin-card-heading"><div><h2>User Management</h2><p>Search users and manage their demo account status.</p></div><span class="admin-count" id="admin-user-count">6 users</span></div>
-   <form class="admin-search-form" id="admin-search-form" role="search">
-    <label class="sr-only" for="admin-search-input">Search username</label>
-    <input id="admin-search-input" type="search" placeholder="Search username..." autocomplete="off">
-    <button type="submit">Search</button>
-    <button class="admin-clear-button" type="button" id="admin-clear-search">Clear</button>
-   </form>
-   <div class="admin-table-scroll">
-    <table class="admin-users-table">
-     <thead><tr><th scope="col">ID</th><th scope="col">Username</th><th scope="col">Status</th><th scope="col">Role</th><th scope="col">Actions</th></tr></thead>
-     <tbody id="admin-users-body"></tbody>
-    </table>
+  <section class="admin-section">
+   <h1>Admin</h1>
+   <div class="admin-card admin-unlock-card">
+    <form id="admin-unlock-form" class="admin-unlock-form">
+     <label class="sr-only" for="admin-password">Admin password</label>
+     <input id="admin-password" name="password" type="password" autocomplete="off" placeholder="Admin password">
+     <button type="submit" class="admin-green-button">Unlock</button>
+    </form>
+    <p id="admin-unlock-message" class="admin-feedback" aria-live="polite"></p>
    </div>
-   <div class="admin-table-footer"><span id="admin-results-label">Showing all demo users</span><span>Admin tools · RONIX</span></div>
   </section>
-  <footer class="admin-footer">RONIX is a fan-made project and is not affiliated with Roblox Corporation.</footer>
+
+  <section class="admin-section">
+   <h2>Pending review</h2>
+   <div class="admin-card admin-empty-card" id="admin-pending-review">Nothing waiting for review.</div>
+  </section>
+
+  <section class="admin-section">
+   <h2>Announcement</h2>
+   <div class="admin-card admin-announcement-card">
+    <form id="admin-announcement-form">
+     <label class="sr-only" for="admin-announcement">Announcement</label>
+     <input id="admin-announcement" type="text" maxlength="240" placeholder="Announcement (blank clears)">
+     <button type="submit" class="admin-green-button">Post announcement</button>
+    </form>
+    <p id="admin-announcement-preview" class="admin-feedback" aria-live="polite"></p>
+   </div>
+  </section>
+
+  <section class="admin-section">
+   <h2>Add catalog item</h2>
+   <div class="admin-card admin-catalog-card">
+    <form id="admin-catalog-form">
+     <label class="sr-only" for="catalog-name">Item name</label>
+     <input id="catalog-name" name="name" type="text" maxlength="60" placeholder="Item name" required>
+     <label class="sr-only" for="catalog-type">Item type</label>
+     <select id="catalog-type" name="type">
+      <option>Hat</option><option>Face</option><option>Shirt</option><option>T-shirt</option><option>Pants</option>
+     </select>
+     <label class="sr-only" for="catalog-theme">Catalog category</label>
+     <select id="catalog-theme" name="theme">
+      <option>wizard</option><option>classic</option><option>adventure</option><option>funny</option><option>other</option>
+     </select>
+     <label class="sr-only" for="catalog-price">Price in Nox</label>
+     <input id="catalog-price" name="price" type="number" min="0" step="1" placeholder="Price in Nox" required>
+     <label class="sr-only" for="catalog-old-price">Old price</label>
+     <input id="catalog-old-price" name="oldPrice" type="number" min="0" step="1" placeholder="Old price (optional, shows 'Was')">
+     <label class="admin-checkbox"><input id="catalog-limited" type="checkbox"> <span>Limited edition</span></label>
+     <label class="sr-only" for="catalog-description">Description</label>
+     <input id="catalog-description" name="description" type="text" maxlength="220" placeholder="Description">
+     <button type="submit" class="admin-green-button">Add item</button>
+    </form>
+    <p id="admin-catalog-feedback" class="admin-feedback" aria-live="polite"></p>
+    <div id="admin-catalog-preview" class="admin-catalog-preview" hidden></div>
+   </div>
+  </section>
+
+  <section class="admin-section">
+   <h2>Users</h2>
+   <div id="admin-user-list" class="admin-user-list"></div>
+  </section>
+  <footer class="admin-reference-footer">RONIX is a fan-made project and is not affiliated with Roblox Corporation.</footer>
  </main>
 </div>
-<script src="script.js?v=20261214-admin"></script>
-<script src="admin-panel.js?v=20261214-admin"></script>
+<script src="script.js?v=20261214-admin-ref"></script>
+<script src="admin-panel.js?v=20261214-admin-ref"></script>
 </body>
 </html>
