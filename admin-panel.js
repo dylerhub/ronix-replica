@@ -150,8 +150,8 @@
       catalogPreview.replaceChildren();
       const title = el("strong","",item.name);
       catalogPreview.appendChild(title);
-      catalogPreview.appendChild(document.createTextNode(" · " + item.type + " · " + item.theme + " · " + item.price + " Nox"));
-      if (item.oldPrice) catalogPreview.appendChild(document.createTextNode(" · Was " + item.oldPrice + " Nox"));
+      catalogPreview.appendChild(document.createTextNode(" · " + item.type + " · " + item.theme + " · " + item.price + " Robux"));
+      if (item.oldPrice) catalogPreview.appendChild(document.createTextNode(" · Was " + item.oldPrice + " Robux"));
       if (item.limited) catalogPreview.appendChild(document.createTextNode(" · Limited edition"));
       if (item.description) catalogPreview.appendChild(document.createTextNode(" · " + item.description));
       catalogForm.reset();

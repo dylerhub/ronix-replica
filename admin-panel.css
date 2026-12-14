@@ -73,3 +73,9 @@
  .admin-user-top-actions,.admin-user-bottom-actions{gap:7px}
  .admin-outline-button,.admin-ban-button{padding:6px 10px;font-size:12px}
 }
+
+/* Admin controls clearly show their enabled state. */
+.admin-outline-button:disabled{opacity:.45;cursor:not-allowed;background:#f3f3f3;color:#888}
+.admin-outline-button:disabled:hover{background:#f3f3f3}
+.admin-user-top-actions{gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){.admin-user-top-actions{justify-content:flex-start}}
