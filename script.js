@@ -74,6 +74,21 @@ document.addEventListener("DOMContentLoaded",function(){
     });
   }
 
+  // Admin-granted profile badges are shared across replica pages in this browser.
+  function renderAdminBadges(){
+    let adminState = {};
+    try {
+      const saved = localStorage.getItem("ronixScreenshotAdminDemoV1");
+      if (saved) adminState = JSON.parse(saved) || {};
+    } catch (error) {
+      adminState = {};
+    }
+    const verifiedBadge = document.getElementById("verified-badge");
+    const creatorBadge = document.getElementById("creator-badge");
+    if (verifiedBadge) verifiedBadge.style.display = adminState.verified === true ? "inline-block" : "none";
+    if (creatorBadge) creatorBadge.style.display = adminState.starred === true ? "inline-block" : "none";
+  }
+
   function signingBonusClaimed(){
     try {
       return localStorage.getItem(bonusKey) === "true";
@@ -111,6 +126,7 @@ document.addEventListener("DOMContentLoaded",function(){
   }
 
   renderRobuxBalance();
+  renderAdminBadges();
 
   // Existing non-Free memberships from the previous version receive the newly
   // implemented bonus once, so an already-joined member is not missed.

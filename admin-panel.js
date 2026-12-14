@@ -13,7 +13,7 @@
     if (!userList) return;
 
     const stateKey = "ronixScreenshotAdminDemoV1";
-    const initial = {verified:false,starred:false,banned:false,nox:0,announcement:"",items:[]};
+    const initial = {verified:false,starred:false,banned:false,announcement:"",items:[]};
     let state = initial;
     try {
       const stored = localStorage.getItem(stateKey);
@@ -24,6 +24,23 @@
     function save(){
       try { localStorage.setItem(stateKey, JSON.stringify(state)); }
       catch(error) { window.alert("This browser could not save the demo changes."); }
+    }
+
+    const robuxKey = "ronixRobuxBalance";
+    function readRobuxBalance(){
+      try {
+        const value = Number(localStorage.getItem(robuxKey) || "0");
+        return Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0;
+      } catch (error) {
+        return 0;
+      }
+    }
+    function renderRobuxBalance(){
+      const balance = readRobuxBalance();
+      document.querySelectorAll(".robux-amount").forEach(function(element){
+        element.textContent = balance.toLocaleString("en-US");
+      });
+      return balance;
     }
     function el(tag, className, content){
       const node = document.createElement(tag);
@@ -43,29 +60,57 @@
       const top = el("div","admin-user-top");
       top.appendChild(el("div","admin-user-name","Dyler"));
       const upperActions = el("div","admin-user-top-actions");
-      upperActions.appendChild(action(state.verified ? "Verified" : "Verify","admin-outline-button",function(){
-        state.verified = !state.verified; save(); renderUser();
-      }));
-      upperActions.appendChild(action(state.starred ? "Star Given" : "Give Star","admin-outline-button",function(){
-        state.starred = !state.starred; save(); renderUser();
-      }));
+
+      const giveVerified = action("Give Verified Checkmark","admin-outline-button",function(){
+        state.verified = true; save(); renderUser();
+      });
+      giveVerified.disabled = state.verified === true;
+      upperActions.appendChild(giveVerified);
+
+      const deleteVerified = action("Delete Verified Checkmark","admin-outline-button",function(){
+        state.verified = false; save(); renderUser();
+      });
+      deleteVerified.disabled = state.verified !== true;
+      upperActions.appendChild(deleteVerified);
+
+      const giveStar = action("Give Star Creator","admin-outline-button",function(){
+        state.starred = true; save(); renderUser();
+      });
+      giveStar.disabled = state.starred === true;
+      upperActions.appendChild(giveStar);
+
+      const deleteStar = action("Delete Star Creator","admin-outline-button",function(){
+        state.starred = false; save(); renderUser();
+      });
+      deleteStar.disabled = state.starred !== true;
+      upperActions.appendChild(deleteStar);
+
       top.appendChild(upperActions);
       card.appendChild(top);
       card.appendChild(el("div","admin-user-divider"));
+
       const lowerActions = el("div","admin-user-bottom-actions");
       lowerActions.appendChild(action(state.banned ? "Unban" : "Ban","admin-ban-button",function(){
         state.banned = !state.banned; save(); renderUser();
       }));
-      lowerActions.appendChild(action((state.nox >= 100 ? "+100 Nox (added)" : "+100 Nox"),"admin-outline-button",function(){
-        state.nox += 100; save(); renderUser();
+      lowerActions.appendChild(action("+100 Robux","admin-outline-button",function(){
+        try {
+          const nextBalance = readRobuxBalance() + 100;
+          localStorage.setItem(robuxKey, String(nextBalance));
+          renderRobuxBalance();
+          renderUser();
+        } catch (error) {
+          window.alert("Your browser could not save the Robux balance.");
+        }
       }));
       card.appendChild(lowerActions);
+
       const feedback = [];
-      if (state.verified) feedback.push("Verified");
-      if (state.starred) feedback.push("Star given");
+      if (state.verified) feedback.push("Verified checkmark active");
+      if (state.starred) feedback.push("Star Creator active");
       if (state.banned) feedback.push("Banned");
-      if (state.nox > 0) feedback.push("Demo Nox added: " + state.nox);
-      if (feedback.length) card.appendChild(el("div","admin-user-feedback",feedback.join(" · ")));
+      feedback.push("Robux balance: " + readRobuxBalance().toLocaleString("en-US"));
+      card.appendChild(el("div","admin-user-feedback",feedback.join(" · ")));
       userList.appendChild(card);
     }
 
