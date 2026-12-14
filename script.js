@@ -27,6 +27,37 @@ document.addEventListener("DOMContentLoaded",function(){
   document.querySelectorAll('a[href="#"]').forEach(function(link){
     link.addEventListener("click",function(event){event.preventDefault();});
   });
+
+  // Site-wide announcement banner. It stays pinned to the viewport while scrolling.
+  const announcementKey = "ronixSiteAnnouncement";
+  function renderRonixAnnouncement(){
+    let message = "";
+    try {
+      message = (localStorage.getItem(announcementKey) || "").trim();
+    } catch (error) {
+      message = "";
+    }
+    let banner = document.getElementById("ronix-announcement-banner");
+    if (!message) {
+      if (banner) banner.remove();
+      return;
+    }
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.id = "ronix-announcement-banner";
+      banner.setAttribute("role", "status");
+      banner.setAttribute("aria-live", "polite");
+      document.body.appendChild(banner);
+    }
+    banner.textContent = message;
+  }
+  renderRonixAnnouncement();
+  window.renderRonixAnnouncement = renderRonixAnnouncement;
+  window.addEventListener("storage", function(event){
+    if (event.key === announcementKey || event.key === null) renderRonixAnnouncement();
+  });
+  window.addEventListener("ronix-announcement-change", renderRonixAnnouncement);
+
   // RONIX Builders Club membership and one-time signing bonus.
   // Saved in this browser only; this demo has no server-side account or currency system.
   const membershipKey = "ronixBuildersClubTier";

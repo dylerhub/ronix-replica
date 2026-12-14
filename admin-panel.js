@@ -158,15 +158,40 @@
       }
     });
 
+    const announcementKey = "ronixSiteAnnouncement";
+    let currentAnnouncement = "";
+    try {
+      currentAnnouncement = localStorage.getItem(announcementKey) || "";
+      if (!currentAnnouncement && state.announcement) {
+        currentAnnouncement = state.announcement;
+        localStorage.setItem(announcementKey, currentAnnouncement);
+      }
+    } catch (error) {
+      currentAnnouncement = state.announcement || "";
+    }
+    if (announcementInput) announcementInput.value = currentAnnouncement;
+
     if (announcementForm) announcementForm.addEventListener("submit",function(event){
       event.preventDefault();
       state.announcement = announcementInput.value.trim();
       save();
-      announcementPreview.textContent = state.announcement
-        ? "Preview: " + state.announcement
-        : "Announcement cleared.";
+      try {
+        if (state.announcement) {
+          localStorage.setItem(announcementKey, state.announcement);
+        } else {
+          localStorage.removeItem(announcementKey);
+        }
+        window.dispatchEvent(new Event("ronix-announcement-change"));
+        announcementPreview.textContent = state.announcement
+          ? "Announcement is now displayed in the fixed red banner at the bottom of the site."
+          : "Announcement cleared. The banner has been removed from the site.";
+      } catch (error) {
+        announcementPreview.textContent = "Could not save the announcement in this browser.";
+      }
     });
-    if (state.announcement && announcementPreview) announcementPreview.textContent = "Current demo announcement: " + state.announcement;
+    if (currentAnnouncement && announcementPreview) {
+      announcementPreview.textContent = "Current announcement: " + currentAnnouncement;
+    }
 
     if (catalogForm) catalogForm.addEventListener("submit",function(event){
       event.preventDefault();
