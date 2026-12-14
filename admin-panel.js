@@ -114,11 +114,48 @@
       userList.appendChild(card);
     }
 
-    if (unlockForm) unlockForm.addEventListener("submit",function(event){
+    if (unlockForm) unlockForm.addEventListener("submit",async function(event){
       event.preventDefault();
       const field = document.getElementById("admin-password");
+      const button = unlockForm.querySelector("button[type='submit']");
+      const enteredKey = field ? field.value : "";
       if (field) field.value = "";
-      if (unlockMessage) unlockMessage.textContent = "This is a visual replica only; it does not check the real Rainway admin password.";
+
+      if (!enteredKey) {
+        if (unlockMessage) unlockMessage.textContent = "Enter the admin key to continue.";
+        return;
+      }
+
+      try {
+        if (!window.crypto || !window.crypto.subtle || !window.TextEncoder) {
+          throw new Error("Secure key checking is unavailable in this browser.");
+        }
+        const bytes = new TextEncoder().encode(enteredKey);
+        const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+        const hash = Array.from(new Uint8Array(digest), function(byte){
+          return byte.toString(16).padStart(2, "0");
+        }).join("");
+        const acceptedHash = "c9a49fdc0a4c1e27c08f8377aa96f2a64da5d6e33482ed90a7bde90db233f258";
+
+        if (hash !== acceptedHash) {
+          if (unlockMessage) unlockMessage.textContent = "Incorrect key. Access denied.";
+          return;
+        }
+
+        document.body.classList.remove("admin-locked");
+        document.body.classList.add("admin-unlocked");
+        if (unlockMessage) unlockMessage.textContent = "Access granted. Admin panel unlocked for this visit.";
+        if (field) {
+          field.disabled = true;
+          field.setAttribute("aria-label", "Admin panel unlocked");
+        }
+        if (button) {
+          button.disabled = true;
+          button.textContent = "Unlocked";
+        }
+      } catch (error) {
+        if (unlockMessage) unlockMessage.textContent = error.message || "Could not check the key. Please use the HTTPS website.";
+      }
     });
 
     if (announcementForm) announcementForm.addEventListener("submit",function(event){

@@ -79,3 +79,10 @@
 .admin-outline-button:disabled:hover{background:#f3f3f3}
 .admin-user-top-actions{gap:8px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:600px){.admin-user-top-actions{justify-content:flex-start}}
+
+/* The admin sections remain hidden until the visitor enters the correct key. */
+.admin-locked .admin-content .admin-section:not(:first-child),
+.admin-locked .admin-content .admin-reference-footer{display:none!important}
+.admin-locked .admin-content .admin-unlock-card{max-width:100%}
+.admin-feedback{min-height:16px}
+.admin-outline-button:disabled,.admin-green-button:disabled{opacity:.6;cursor:default}
